@@ -21,6 +21,27 @@ namespace Practice5Mylnikov_Goncharova
             
         }
 
+        static void Help()
+        {
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine("Команды для сервера: ");
+
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.Write("/config");
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine(" - задать первоначальные настройки");
+
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.Write("/disconnect");
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine(" - отключить пользователей от сервера");
+
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.Write("/status");
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine(" - показать список пользователей");
+        }
+
         static void OnSettings()
         {
             string Path = Directory.GetCurrentDirectory() + "/.config";
