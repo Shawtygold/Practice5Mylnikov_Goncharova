@@ -31,6 +31,45 @@ namespace Practice5Mylnikov_Goncharova
                 SetCommand();
         }
 
+        static void CheckDisconnectClient()
+        {
+            while (true)
+            {
+                for (int iClient = 0; iClient < AllClients.Count; iClient++)
+                {
+                    int ClientDuration = (int)DateTime.Now.Subtract(AllClients[iClient].DataConnect).TotalSeconds;
+
+                    if (ClientDuration > Duration)
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine($"Клиент: {AllClients[iClient].Token} отключился от сервера из-за тайм-аута");
+                        AllClients.RemoveAt(iClient);
+                    }
+                }
+
+                Thread.Sleep(1000);
+            }
+        }
+
+
+        static void SetCommand()
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            string Command = Console.ReadLine();
+
+            if (Command == "/config")
+            {
+                File.Delete(Directory.GetCurrentDirectory() + "/.config");
+                OnSettings();
+            }
+            else if (Command.Contains("/disconnect"))
+                DisconnectServer(Command);
+            else if (Command == "/status")
+                GetStatus();
+            else if (Command == "/help")
+                Help();
+        }
+
         static void ConnectServer()
         {
             IPEndPoint EndPoint = new IPEndPoint(ServerIpAddress, ServerPort);
@@ -57,14 +96,17 @@ namespace Practice5Mylnikov_Goncharova
 
         static string SetCommandClient(string Command)
         {
-            if (Command == "/token")
+            if (Command.StartsWith("/token"))
             {
+                string clientName = Command.Replace("/token", "").Trim();
+
                 if (AllClients.Count < MaxClient)
                 {
                     Client newClient = new Client();
+                    newClient.Name = clientName;
                     AllClients.Add(newClient);
                     Console.ForegroundColor = ConsoleColor.Green;
-                    Console.WriteLine($"Новое подключение клиента: {newClient.Token}");
+                    Console.WriteLine($"Новое подключение клиента: {newClient.Token} (имя: {clientName})");
 
                     return newClient.Token;
                 }
@@ -80,41 +122,6 @@ namespace Practice5Mylnikov_Goncharova
                 Client Client = AllClients.Find(x => x.Token == Command);
                 return Client != null ? "/connect" : "/disconnect";
             }
-        }
-
-        static void CheckDisconnectClient()
-        {
-            while (true)
-            {
-                for (int iClient = 0; iClient < AllClients.Count; iClient++)
-                {
-                    int ClientDuration = (int)DateTime.Now.Subtract(AllClients[iClient].DataConnect).TotalSeconds;
-
-                    if (ClientDuration > Duration)
-                    {
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine($"Клиент: {AllClients[iClient].Token} отключился от сервера из-за тайм-аута");
-                    }
-                }
-            }
-        }
-
-        static void SetCommand()
-        {
-            Console.ForegroundColor = ConsoleColor.Red;
-            string Command = Console.ReadLine();
-
-            if (Command == "/config")
-            {
-                File.Delete(Directory.GetCurrentDirectory() + "/.config");
-                OnSettings();
-            }
-            else if (Command.Contains("/disconnect"))
-                DisconnectServer(Command);
-            else if (Command == "/status")
-                GetStatus();
-            else if (Command == "/help")
-                Help();
         }
 
         static void DisconnectServer(string command)
