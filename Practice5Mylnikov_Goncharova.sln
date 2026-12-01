@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37906.3 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Practice5Mylnikov_Goncharova", "Practice5Mylnikov_Goncharova\Practice5Mylnikov_Goncharova.csproj", "{D3D2DD1E-1F25-4CC7-9DC4-B4148E2FD243}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D3D2DD1E-1F25-4CC7-9DC4-B4148E2FD243}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D3D2DD1E-1F25-4CC7-9DC4-B4148E2FD243}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D3D2DD1E-1F25-4CC7-9DC4-B4148E2FD243}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D3D2DD1E-1F25-4CC7-9DC4-B4148E2FD243}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4AB0AAA2-E3BF-46BD-B926-35ED26FF0504}
+	EndGlobalSection
+EndGlobal
