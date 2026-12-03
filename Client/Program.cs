@@ -146,6 +146,26 @@ class Program
             return "";
         }
     }
+    static void ShowStatus()
+    {
+        Console.Clear();
 
-   
+        TimeSpan duration = DateTime.Now - connectedAt;
+
+        Console.WriteLine("=== Клиент менеджера лицензий ===");
+        Console.WriteLine("Состояние: " + status);
+        Console.WriteLine("Сервер: " + serverIp + ":" + serverPort);
+        Console.WriteLine("Дата и время подключения: " +
+                          connectedAt.ToString("dd.MM.yyyy HH:mm:ss"));
+        Console.WriteLine("Продолжительность: " +
+                          duration.ToString(@"hh\:mm\:ss"));
+        Console.WriteLine("IP клиента: " + localAddress);
+        Console.WriteLine("Порт клиента: " + localPort);
+        Console.WriteLine("Уникальный код: " +
+                          (string.IsNullOrEmpty(token) ? "—" : token));
+        Console.WriteLine();
+        Console.WriteLine("Проверка соединения выполняется каждые 3 секунды.");
+        Console.WriteLine("Для остановки нажмите Ctrl+C.");
+    }
+
 }
